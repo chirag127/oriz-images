@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "oriz-images",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "./out",
+    "base_path": "/images",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": false
+  },
+  // Preview on workers.dev only. Finalize attaches oriz.in/images and oriz.in/images/* routes.
+  "workers_dev": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "/images/",
+  "name": "Oriz Images",
+  "short_name": "Oriz Images",
+  "description": "Free browser-only image, photo, OCR and QR tools on oriz.in.",
+  "start_url": "/images/",
+  "scope": "/images/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#171717",
+  "icons": [
+    {
+      "src": "/images/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
