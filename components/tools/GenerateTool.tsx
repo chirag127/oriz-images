@@ -72,6 +72,7 @@ export function GenerateTool() {
           value={prompt}
           onFill={setPrompt}
           label="Improve prompt with AI"
+          feature="image-prompt"
           disabled={!prompt.trim()}
         />
       </div>

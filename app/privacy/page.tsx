@@ -33,6 +33,11 @@ export default function PrivacyPage() {
           Cloud alt text and the AI assist buttons send your text, or a small copy of the image, to the AI
           service you pick in Settings. Some services may store or read prompts.
         </li>
+        <li>
+          Alt text and the QR fill button never use services that may log prompts (gpt4free, GrexLabs, AI
+          Horde), because they can carry your photo, Wi-Fi password or payment details. You can make any AI
+          feature stricter, for example on this device only, in Settings.
+        </li>
         <li>You agree to this once per device. You can change it any time in Settings.</li>
       </ul>
       <h2 className="text-xl font-semibold">Ads and analytics</h2>

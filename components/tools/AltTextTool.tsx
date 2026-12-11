@@ -10,7 +10,8 @@ import { FileDrop } from '@/components/tool/FileDrop';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Textarea } from '@/components/ui/textarea';
-import { getAiClient, getOnDevice, tryChromeImagePrompt } from '@/lib/ai-client';
+import { getAiClient, getAiSettingsStore, getOnDevice, tryChromeImagePrompt } from '@/lib/ai-client';
+import { privacyForFeature } from '@/lib/ai-features';
 import { type LoadedImage, loadImage, previewDataUrl } from '@/lib/browser-image';
 
 const PROMPT =
@@ -98,6 +99,7 @@ export function AltTextTool() {
     try {
       const dataUrl = await previewDataUrl(img, 768);
       const stream = getAiClient().chat({
+        privacy: privacyForFeature(getAiSettingsStore().get(), 'alt-text'),
         messages: [
           {
             role: 'user',
@@ -117,7 +119,7 @@ export function AltTextTool() {
     } catch (e) {
       setErr(
         e instanceof Error
-          ? `${e.message} Vision needs a provider that accepts images, such as your own Gemini key in Settings.`
+          ? `${e.message}. Vision needs a provider that accepts images and does not log prompts, such as your own Gemini key in Settings.`
           : 'Cloud AI failed.',
       );
     } finally {
@@ -211,6 +213,7 @@ export function AltTextTool() {
                   value={alt}
                   onFill={setAlt}
                   label="Shorten with AI"
+                  feature="alt-text"
                 />
                 <Button type="button" size="sm" variant="outline" onClick={() => void copy(alt, 'text')}>
                   {copied === 'text' ? (

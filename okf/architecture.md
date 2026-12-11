@@ -31,6 +31,9 @@ generated:
 - `lib/*.ts` pure modules (unit-tested): `image-math`, `qr-payload`, `presets`, `smart-tags`, `photo-frame`, `pollinations`.
 - `lib/browser-image.ts`: decode (HEIC through heic-to), pica resize, encode (AVIF through jSquash), target-KB search, ZIP.
 - `lib/ai-client.ts`: settings store, AI client and on-device singletons from the kit.
+- `lib/ai-features.ts`: the AI features (`alt-text` and `qr-fill` with a `no-log` floor, `image-prompt` with none)
+  and `privacyForFeature()`. Every `chat()` call and `Assist` button passes the feature's privacy level.
+  The app has no settings panel of its own; the header gear links to `https://oriz.in/settings/`.
 - `components/tool/ToolPage.tsx`: the static frame of each tool page, with WebApplication, HowTo, FAQPage and BreadcrumbList JSON-LD.
 - `components/tools/*Tool.tsx`: one client component per tool.
 

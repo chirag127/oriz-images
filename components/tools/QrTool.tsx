@@ -166,6 +166,7 @@ export function QrTool() {
             value={aiPrompt}
             onFill={applyAi}
             label="Fill with AI"
+            feature="qr-fill"
             disabled={!aiPrompt.trim()}
           />
         </div>
